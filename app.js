@@ -192,6 +192,15 @@ async function loadModel(m) {
   return st.loading;
 }
 
+// Les modèles (≈ 60 Mo) ne se téléchargent qu'au premier besoin : une image, un exemple
+// ou une analyse. La page et l'assistant restent rapides, même sur une connexion lente.
+let modelsWanted = false;
+function ensureModels(m = mode) {
+  modelsWanted = true;
+  loadGate();
+  return loadModel(m);
+}
+
 function loadGate() {
   if (GATE.session || GATE.unavailable) return Promise.resolve(GATE.session);
   if (GATE.loading) return GATE.loading;
@@ -297,8 +306,10 @@ function refreshModeUI() {
   } else if (st.error) {
     setStatus(cfg.unavailable, "error");
     $("model-progress").classList.add("done");
-  } else {
+  } else if (st.loading || modelsWanted) {
     setStatus(L("Chargement du modèle…", "Loading the model…"));
+  } else {
+    setStatus(L("Le modèle d'analyse se télécharge quand vous choisissez une image ou un exemple.", "The analysis model downloads when you choose an image or an example."));
   }
   updateButton();
 }
@@ -313,7 +324,7 @@ function switchMode(m) {
   $("notices").innerHTML = "";
   if (sourceImage) drawPreview();
   refreshModeUI();
-  loadModel(m);
+  if (modelsWanted || sourceImage) ensureModels(m);
 }
 
 // ---------- Image ----------
@@ -330,6 +341,7 @@ function handleFile(file, source = "visitor") {
   const img = new Image();
   return new Promise((resolve) => {
   img.onload = () => {
+    ensureModels();
     sourceImage = img;
     imageInfo = { name: file.name, source };
     last = null;
@@ -960,7 +972,7 @@ const page = {
     if (m && !MODES[m]) return { ok: false, field: "module", reason: L(`Module inconnu : ${m}`, `Unknown module: ${m}`) };
     if (!sourceImage) return { ok: false, field: "image", reason: L("Aucune image chargée. Le visiteur doit déposer une image sur la page, ou choisir un exemple.", "No image loaded. The visitor must drop an image on the page, or choose an example.") };
     if (m && m !== mode) switchMode(m);
-    await loadModel(mode);
+    await ensureModels(mode);
     if (!ST().session) return { ok: false, reason: M().unavailable };
     const r = await analyze();
     if (!r || !r.ok) return r || { ok: false, reason: L("Analyse interrompue.", "Analysis interrupted.") };
@@ -1058,5 +1070,3 @@ I18N.apply();
 // Ouverture directe sur un module : …/#scanner ou …/#irm
 if (/scanner|ct|avc/i.test(location.hash)) mode = "ct";
 refreshModeUI();
-loadModel(mode);
-loadGate();
