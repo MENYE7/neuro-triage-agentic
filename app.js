@@ -114,7 +114,7 @@ const bump = () => { version += 1; };
 // Images d'exemple (jeux de données publics) pour essayer l'outil sans examen réel
 const SAMPLES = {
   "mri-glioma": { file: "samples/mri-glioma.jpg", mode: "irm", label: { fr: "IRM T1 avec contraste — exemple de gliome (jeu public)", en: "Contrast T1 MRI — glioma example (public dataset)" } },
-  "ct-stroke": { file: "samples/ct-hemorrhage-avc.png", mode: "ct", label: { fr: "Scanner sans injection — exemple d'AVC (jeu public TEKNOFEST 2021)", en: "Non-contrast CT — stroke example (public TEKNOFEST 2021 dataset)" } },
+  "ct-stroke": { file: "samples/ct-stroke.png", mode: "ct", label: { fr: "Scanner sans injection — exemple d'AVC (jeu public TEKNOFEST 2021)", en: "Non-contrast CT — stroke example (public TEKNOFEST 2021 dataset)" } },
   "ct-normal": { file: "samples/ct-normal.png", mode: "ct", label: { fr: "Scanner sans injection — exemple sans lésion visible (jeu public)", en: "Non-contrast CT — example with no visible lesion (public dataset)" } },
 };
 // Contrôle du type d'examen (IRM / scanner), exécuté avant toute analyse
