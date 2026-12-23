@@ -83,6 +83,21 @@ I18N.add({
     fr: "<strong>⚠️ Avertissement :</strong> prototype de recherche, en route vers une validation clinique ; ce n'est pas encore un dispositif médical certifié. Il ne remplace pas l'avis d'un radiologue, d'un neurologue ou d'un urgentiste. Les modèles analysent une seule coupe 2D, ont été entraînés sur des jeux de données publics et peuvent se tromper, en particulier sur des images issues d'autres machines ou protocoles. En cas de suspicion d'AVC, appliquez la filière d'urgence de votre établissement sans attendre.",
     en: "<strong>⚠️ Warning:</strong> research prototype, on the way to clinical validation; it is not yet a certified medical device. It does not replace the opinion of a radiologist, neurologist or emergency physician. The models analyse a single 2D slice, were trained on public datasets and can be wrong, especially on images from other machines or protocols. If stroke is suspected, follow your hospital's emergency pathway without delay.",
   },
+  "start.title": { fr: "Comment tester (juges et visiteurs)", en: "How to test (judges and visitors)" },
+  "start.s1": {
+    fr: "<strong>Sans clé, tout de suite :</strong> cliquez sur un exemple plus bas, puis sur « Analyser l'image ». L'analyse, le contour, la conduite à tenir et la fiche du cas marchent dans votre navigateur, sans compte.",
+    en: "<strong>No key, right away:</strong> click an example below, then “Analyse the image”. The analysis, outline, next steps and case sheet all run in your browser, no account needed.",
+  },
+  "start.s2": {
+    fr: "<strong>Démo guidée sans clé :</strong> les trois agents enchaînent un cas sur la vraie page, avec leurs voix. C'est un <em>scénario écrit d'avance</em>, pas une IA en direct : les chiffres viennent de la vraie analyse.",
+    en: "<strong>Guided demo, no key:</strong> the three agents walk through a case on the real page, with their voices. It is a <em>pre-written script</em>, not a live AI: the numbers come from the real analysis.",
+  },
+  "start.s3": {
+    fr: "<strong>Agents en direct :</strong> ajoutez <em>votre propre</em> clé d'IA (Google AI Studio et Groq ont une offre gratuite ; Anthropic, OpenAI ou OpenRouter marchent aussi). Elle reste dans votre navigateur et n'est envoyée qu'à votre fournisseur. Ensuite, parlez ou écrivez aux agents.",
+    en: "<strong>Live agents:</strong> add <em>your own</em> AI key (Google AI Studio and Groq have free tiers; Anthropic, OpenAI or OpenRouter work too). It stays in your browser and goes only to your provider. Then talk or write to the agents.",
+  },
+  "start.keyBtn": { fr: "🔑 Ajouter ma clé d'IA", en: "🔑 Add my AI key" },
+  "demo.start": { fr: "▶ Lancer la démo guidée (sans clé)", en: "▶ Start the guided demo (no key)" },
   "footer.by": { fr: "Développé par Georges MENYE BIBI", en: "Built by Georges MENYE BIBI" },
   "footer.spec": { fr: "site agentique ouvert", en: "open agentic website" },
   "footer.privacy": { fr: "Confidentialité", en: "Privacy" },

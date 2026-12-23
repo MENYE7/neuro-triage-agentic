@@ -10,6 +10,7 @@
   <script src="vendor/ort/ort.min.js"></script>
   <script type="module" src="app.js"></script>
   <script type="module" src="site.js"></script>
+  <script type="module" src="demo.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -31,6 +32,18 @@
 
   <main>
     <p class="intro" data-i18n="intro">Trois agents IA vous aident à trier une coupe d'IRM ou de scanner cérébral : l'image est analysée dans votre navigateur, le résultat est expliqué, la conduite à tenir est donnée avec ses sources, et le cas est clôturé avec un compte rendu. Parlez-leur ou écrivez-leur, en français ou en anglais.</p>
+
+    <section class="start-box card" aria-labelledby="start-title">
+      <h2 id="start-title" data-i18n="start.title">Comment tester · How to test</h2>
+      <ol>
+        <li data-i18n-html="start.s1"></li>
+        <li><span data-i18n-html="start.s2"></span>
+          <button id="demo-start" type="button" class="secondary" data-i18n="demo.start">▶ Lancer la démo guidée (sans clé)</button></li>
+        <li><span data-i18n-html="start.s3"></span>
+          <button id="key-jump" type="button" class="primary-inline" data-i18n="start.keyBtn">🔑 Ajouter ma clé d'IA</button></li>
+      </ol>
+      <div id="demo-log" class="demo-log" aria-live="polite" hidden></div>
+    </section>
 
     <nav class="modes" role="tablist" data-i18n-attr="aria-label:modes.label">
       <button class="mode active" data-mode="irm" role="tab" aria-selected="true" data-i18n="tab.irm">🧠 IRM · Tumeurs</button>

@@ -124,6 +124,7 @@ const MODE_NAME = new Proxy({}, { get: (_, k) => ({ irm: L("une IRM", "an MRI"),
 const TAB_NAME = new Proxy({}, { get: (_, k) => ({ irm: L("🧠 IRM · Tumeurs", "🧠 MRI · Tumours"), ct: L("⚡ Scanner · AVC", "⚡ CT · Stroke") })[k] });
 const EXAM_FULL = new Proxy({}, { get: (_, k) => ({ irm: L("une IRM cérébrale", "a brain MRI"), ct: L("un scanner cérébral", "a brain CT") })[k] });
 const pct = (x, d = 1) => `${(x * 100).toLocaleString(I18N.locale(), { minimumFractionDigits: d, maximumFractionDigits: d })} %`;
+const num1 = (x) => x.toLocaleString(I18N.locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const pctTxt = (x) => `${(Math.floor(x * 1000) / 10).toLocaleString(I18N.locale())} %`;
 const M = () => ({ ...MODES[mode], ...MODES_TXT[I18N.lang][mode] });
 const ST = () => S[mode];
@@ -572,9 +573,9 @@ function updateSegMetrics() {
   const pxmm = fov / seg.W;                              // taille d'un pixel d'origine (mm)
   const areaMm2 = frac * seg.W * seg.H * pxmm * pxmm;
   const diamMm = maxDiameter(seg.contour, (seg.W / seg.w) * pxmm, (seg.H / seg.h) * pxmm);
-  $("m-area").textContent = `${(areaMm2 / 100).toFixed(1)} cm²`;
-  $("m-diam").textContent = `${(diamMm / 10).toFixed(1)} cm`;
-  $("m-part").textContent = `${(100 * frac / Math.max(seg.head, 1e-6)).toFixed(1)} %`;
+  $("m-area").textContent = `${num1(areaMm2 / 100)} cm²`;
+  $("m-diam").textContent = `${num1(diamMm / 10)} cm`;
+  $("m-part").textContent = `${num1(100 * frac / Math.max(seg.head, 1e-6))} %`;
 }
 
 function label(name) { return M().labels[name] || name; }
@@ -1048,6 +1049,7 @@ I18N.onChange(() => {
     else if (!seg && !$("seg-section").hidden) $("seg-status").textContent = M().noLesion;
     if (seg && seg.count) { $("cam-toggle").checked = false; drawPreview(); }
   }
+  updateSegMetrics();
   updateDelay();
 });
 document.querySelectorAll("[data-lang-btn]").forEach((b) => b.addEventListener("click", () => I18N.setLang(b.dataset.langBtn)));

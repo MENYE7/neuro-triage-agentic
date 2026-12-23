@@ -203,5 +203,15 @@ export class AssistantMount {
 }
 
 if (typeof window !== "undefined") {
+  // « Ajouter ma clé » : ouvre les réglages du modèle et place le curseur dans le champ de la clé
+  document.querySelector("#key-jump")?.addEventListener("click", () => {
+    const det = document.querySelector(".assistant-settings");
+    if (det) det.open = true;
+    (det || document.querySelector("#assistant")).scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => {
+      const input = document.querySelector('#agent-app .ns-settings-body input[type="password"], #agent-app input[placeholder*="API key" i]');
+      input?.focus();
+    }, 600);
+  });
   await AssistantMount.start();
 }

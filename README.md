@@ -4,6 +4,14 @@
 
 **FR** — Un *site agentique ouvert* pour le tri d'imagerie cérébrale. Trois agents IA pilotent la page : le **coordinateur de triage** charge l'image et lance l'analyse, l'**explicateur des résultats** explique ce que le modèle a vu, le **navigateur de soins** donne la conduite à tenir avec ses sources et vérifie les fenêtres de temps de l'AVC. Le cas est clôturé avec un compte rendu téléchargé, après confirmation.
 
+## How to test (judges) / Comment tester
+
+Live site: **https://neuro-triage-agentic.vercel.app**
+
+1. **No key, right away** — click an example image (e.g. "CT · stroke"), then "Analyse the image". Classification, lesion outline, next steps and the case sheet all run in the browser.
+2. **Guided demo, no key** — click "▶ Start the guided demo". The three agents walk through a stroke case on the real page, with their voices. It is a pre-written script (clearly labelled), not a live model; every number comes from the real analysis.
+3. **Live agents** — click "🔑 Add my AI key" and paste *your own* key (Google AI Studio and Groq have free tiers; Anthropic, OpenAI or OpenRouter work too). This is the spec's bring-your-own-key model: the key stays in your browser and goes only to your provider. Try: "Load the stroke CT example and analyse it", "What are the next steps?", "Symptoms started at 08:30, arrival 09:40 — is thrombolysis still possible?", "Put the decision stroke unit, then close the case". Use Microsoft Edge for the most natural voices.
+
 ## What makes it different / Ce qui le distingue
 
 - **The image never leaves the device.** MRI (glioma, meningioma, pituitary, no tumour) and non-contrast CT (haemorrhage, ischemic stroke, no visible lesion) models run in the browser with ONNX Runtime Web, hosted with the site so it also works on slow connections. The agents only read the result.

@@ -197,3 +197,18 @@ dialog.assistant-review dd { margin: 0; }
 dialog.assistant-review pre { white-space: pre-wrap; font-size: 0.75rem; color: var(--muted); }
 dialog.assistant-review button { margin: 1rem 0.5rem 0 0; padding: 0.6rem 1rem; border-radius: 10px; border: 0; font-weight: 600; cursor: pointer; background: var(--accent); color: #04121f; }
 dialog.assistant-review button.assistant-decline { background: transparent; color: var(--text); border: 1px solid var(--line); }
+
+/* Encadré « Comment tester » et démo guidée */
+.start-box { margin-bottom: 1rem; border-color: var(--accent); }
+.start-box h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+.start-box ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.7rem; line-height: 1.5; }
+.start-box li button { margin: 0.4rem 0 0; display: block; }
+button.primary-inline { padding: 0.6rem 0.9rem; font-weight: 600; color: #04121f; background: var(--accent); border: 0; border-radius: 10px; cursor: pointer; }
+.demo-log { margin-top: 1rem; display: grid; gap: 0.6rem; max-height: 420px; overflow: auto; padding: 0.75rem; background: #0f151d; border: 1px solid var(--line); border-radius: 10px; }
+.demo-msg { padding: 0.5rem 0.75rem; border-radius: 10px; background: #1c2533; }
+.demo-msg strong { font-size: 0.8rem; color: var(--accent); }
+.demo-msg p { margin: 0.2rem 0 0; }
+.demo-visitor { background: #22314a; justify-self: end; max-width: 85%; }
+.demo-visitor strong { color: var(--muted); }
+.demo-findings_explainer strong { color: #7ee2a8; }
+.demo-care_navigator strong { color: var(--warn); }
