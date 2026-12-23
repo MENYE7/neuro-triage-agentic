@@ -1,0 +1,95 @@
+{
+  "titre": "Next-step pointers — brain tumour suspected on MRI",
+  "version": "0.1",
+  "statut": "brouillon",
+  "valide_par": "",
+  "date_validation": "",
+  "avertissement": "Teaching summary of the EANO, EANO-ESMO, SNO-EANO, Pituitary Society, Society for Endocrinology and Congress of Neurological Surgeons guidelines, to be adapted to the hospital's protocols and resources. It does not replace the physician's decision. Content to be reviewed and validated by a neurosurgeon, neuro-oncologist or neurologist (and an endocrinologist for the pituitary) before any clinical use. English translation of the French sheet.",
+  "commun": [
+    {"id": "C1", "texte": "First look for red flags: impaired consciousness, headache with vomiting (raised intracranial pressure), seizure, worsening deficit, sudden loss of vision. If present: urgent neurosurgical opinion.", "source": "COMPL2021"},
+    {"id": "C2", "texte": "Have the MRI reviewed by a radiologist. The tool knows only three tumour types: it does not recognise metastases, lymphomas, abscesses or inflammatory lesions, which can look similar.", "source": "OUTIL"},
+    {"id": "C3", "texte": "Obtain a complete brain MRI, without and with gadolinium, if not already done.", "source": "GLIO2021"},
+    {"id": "C4", "texte": "Corticosteroids only for symptomatic oedema, not for asymptomatic or mildly symptomatic oedema. Do not give them before biopsy if lymphoma or an inflammatory lesion is suspected (except in a life-threatening emergency, after neurosurgical advice).", "source": "GLIO2021"},
+    {"id": "C5", "texte": "No preventive antiseizure drug for a patient who has never had a seizure. If a seizure occurs, treat it; levetiracetam may be preferred over older antiseizure drugs to limit side effects.", "source": "AED2021"},
+    {"id": "C6", "texte": "Present the case at a multidisciplinary tumour board (neuroradiologist, neuropathologist, neurosurgeon, radiation oncologist, neuro-oncologist).", "source": "GLIO2021"}
+  ],
+  "resultats": {
+    "Glioma": {
+      "titre": "Suspected intra-axial tumour of glioma type",
+      "niveau": "warn",
+      "bandeau": "⚠️ Suspected intra-axial tumour (glioma type) — prompt neurosurgical opinion. Immediate emergency if consciousness is impaired, a seizure occurs or a deficit worsens.",
+      "etapes": [
+        {"id": "G1", "texte": "Consider other diagnoses: metastasis (known cancer, multiple lesions), lymphoma, abscess. If in doubt, a work-up for a primary cancer can be discussed.", "source": "BM2021"},
+        {"id": "G2", "texte": "Treatment depends on tissue analysis (histology and molecular biology): decide without a sample only in exceptional situations.", "source": "GLIO2021"},
+        {"id": "G3", "texte": "Surgery: maximal resection without creating a new permanent deficit, whenever possible, in a specialised centre. If resection is not safely feasible: stereotactic biopsy.", "source": "GLIO2021"},
+        {"id": "G4", "texte": "Molecular tests on the sample (IDH, ATRX, 1p/19q codeletion, MGMT, etc.): they are required for diagnosis under the WHO classification.", "source": "GLIO2021"},
+        {"id": "G5", "texte": "Control MRI within 24 to 48 h after surgery to measure the extent of resection.", "source": "GLIO2021"},
+        {"id": "G6", "texte": "Offer support to the patient and their family, and referral to palliative care when appropriate.", "source": "GLIO2021"}
+      ]
+    },
+    "Meningioma": {
+      "titre": "Suspected meningioma",
+      "niveau": "info",
+      "bandeau": "ℹ️ Suspected meningioma — usually a benign tumour. Routing depends on symptoms: prompt neurosurgical opinion if there is a deficit, a seizure or signs of raised intracranial pressure.",
+      "etapes": [
+        {"id": "M1", "texte": "Tell an incidental finding apart from a tumour that causes symptoms: the management is not the same.", "source": "MEN2021"},
+        {"id": "M2", "texte": "Incidentally found tumour without symptoms: MRI surveillance is the first option.", "source": "MEN2021"},
+        {"id": "M3", "texte": "When treatment is indicated (symptoms, growth): surgery is the first choice, with complete resection if it is safely feasible.", "source": "MEN2021"},
+        {"id": "M4", "texte": "Small tumour in a difficult location, or a patient unfit for surgery: radiosurgery is an alternative.", "source": "MEN2021"},
+        {"id": "M5", "texte": "After treatment, MRI surveillance by WHO grade: grade 1 every 12 months, grade 2 every 6 months, grade 3 every 3 to 6 months.", "source": "MEN2021"}
+      ]
+    },
+    "Pituitary": {
+      "titre": "Suspected pituitary tumour",
+      "niveau": "warn",
+      "bandeau": "⚠️ Suspected pituitary tumour — EMERGENCY if sudden headache, vomiting, loss of vision or impaired consciousness (possible pituitary apoplexy).",
+      "etapes": [
+        {"id": "P1", "texte": "Suspected apoplexy (sudden headache, vomiting, visual disturbance, impaired consciousness): urgent bloods with electrolytes and cortisol. Hydrocortisone if haemodynamically unstable, consciousness impaired, visual acuity reduced or visual field deficit severe. Immediate neurosurgical and endocrine opinion.", "source": "APO2011"},
+        {"id": "P2", "texte": "Consider urgent surgery if visual acuity is severely reduced, if a severe visual field deficit persists or worsens, or if consciousness deteriorates.", "source": "APO2011"},
+        {"id": "P3", "texte": "Measure prolactin in all patients, and assess all anterior pituitary hormone axes (look for hypopituitarism).", "source": "NFPA2016"},
+        {"id": "P4", "texte": "A prolactinoma is usually treated first with a dopamine agonist, even when large: know the prolactin level before any surgical decision.", "source": "PROL2023"},
+        {"id": "P5", "texte": "Eye examination with visual fields (automated perimetry): patients often do not notice the deficits.", "source": "NFPA2016"},
+        {"id": "P6", "texte": "Refer to a specialised pituitary team (endocrinologist and neurosurgeon).", "source": "NFPA2016"}
+      ]
+    },
+    "No Tumor": {
+      "titre": "No tumour visible on this slice",
+      "niveau": "info",
+      "bandeau": "ℹ️ No tumour visible on this slice. A lesion on other slices, or of a type the tool does not know, is not ruled out.",
+      "etapes": [
+        {"id": "N1", "texte": "Review all slices and all sequences of the MRI: the tool analyses only one slice.", "source": "OUTIL"},
+        {"id": "N2", "texte": "If symptoms persist, look for other causes: the tool recognises only three tumour types (not metastases, lymphomas, abscesses, inflammatory or vascular lesions).", "source": "OUTIL"},
+        {"id": "N3", "texte": "Sudden deficit or sudden headache: think of stroke or haemorrhage and follow the emergency pathway (CT · Stroke tab).", "source": "OUTIL"}
+      ]
+    }
+  },
+  "incertain": {
+    "titre": "Uncertain result: treat as a possible tumour until the radiologist has ruled it out",
+    "bandeau": "⚠️ Uncertain result: a tumour cannot be ruled out. Radiologist review needed."
+  },
+  "fiche": {
+    "champs": "irm",
+    "decisions": [
+      "Urgent neurosurgical opinion / admission",
+      "Case listed for the multidisciplinary tumour board",
+      "Referred to neurosurgery clinic",
+      "Referred to endocrinology (pituitary)",
+      "MRI surveillance",
+      "Further work-up in progress",
+      "Other diagnosis (tumour ruled out)",
+      "Other"
+    ],
+    "decision_ecartee": "Other diagnosis"
+  },
+  "sources": {
+    "GLIO2021": {"nom": "EANO 2021 — Guidelines on the diagnosis and treatment of diffuse gliomas of adulthood (Weller et al., Nat Rev Clin Oncol 2021;18:170-186, doi:10.1038/s41571-020-00447-z)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7904519/"},
+    "MEN2021": {"nom": "EANO 2021 — Guideline on the diagnosis and management of meningiomas (Goldbrunner et al., Neuro-Oncology 2021;23:1821-1834, doi:10.1093/neuonc/noab150)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563316/"},
+    "BM2021": {"nom": "EANO-ESMO 2021 — Brain metastasis from solid tumours (Le Rhun et al., Ann Oncol 2021;32:1332-1347, doi:10.1016/j.annonc.2021.07.016)", "url": "https://www.esmo.org/guidelines/neuro-oncology/brain-metastasis-from-solid-tumours"},
+    "COMPL2021": {"nom": "EANO-ESMO 2021 — Neurological and vascular complications of primary and secondary brain tumours (Roth et al., Ann Oncol 2021;32:171-182, doi:10.1016/j.annonc.2020.11.003)", "url": "https://www.esmo.org/guidelines/neuro-oncology/neurological-and-vascular-complications-of-primary-and-secondary-brain-tumours"},
+    "AED2021": {"nom": "SNO-EANO 2021 — Anticonvulsant prophylaxis in patients with newly diagnosed brain tumors (Walbert et al., Neuro-Oncology 2021;23:1835-1844, doi:10.1093/neuonc/noab152)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8563323/"},
+    "APO2011": {"nom": "Society for Endocrinology 2011 — UK guidelines for the management of pituitary apoplexy (Rajasekaran et al., Clin Endocrinol 2011;74:9-20)", "url": ""},
+    "NFPA2016": {"nom": "Congress of Neurological Surgeons 2016 — Guidelines on the management of patients with nonfunctioning pituitary adenomas (Neurosurgery 2016)", "url": "https://www.cns.org/guidelines/management-nonfunctioning-pituitary-adenomas/3-pretreatment-endocrine-evaluation"},
+    "PROL2023": {"nom": "Pituitary Society 2023 — Diagnosis and management of prolactin-secreting pituitary adenomas (Petersenn et al., Nat Rev Endocrinol 2023;19:722-740, doi:10.1038/s41574-023-00886-5)", "url": ""},
+    "OUTIL": {"nom": "Limits of the AI tool (a single 2D slice, three tumour types)", "url": ""}
+  }
+}

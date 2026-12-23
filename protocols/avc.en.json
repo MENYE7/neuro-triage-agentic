@@ -1,0 +1,59 @@
+{
+  "titre": "Next-step pointers — suspected stroke (non-contrast CT)",
+  "version": "0.1",
+  "statut": "brouillon",
+  "valide_par": "",
+  "date_validation": "",
+  "avertissement": "Teaching summary of the AHA/ASA guidelines, to be adapted to the hospital's protocols and resources. It does not replace the physician's decision. Content to be reviewed and validated by a neurologist / emergency physician before any clinical use. English translation of the French sheet.",
+  "commun": [
+    {"texte": "Record the time of symptom onset (or the time the patient was last seen well): it determines the treatments.", "source": "AIS2026"},
+    {"texte": "Immediate capillary blood glucose: glucose < 60 mg/dL (0.6 g/L; 3.3 mmol/L) must be treated.", "source": "AIS2026"},
+    {"texte": "Assess the severity of the deficit (NIHSS score) and measure it again if it changes.", "source": "AIS2026"},
+    {"texte": "Have the scan reviewed by a radiologist: the tool analyses a single slice and can be wrong.", "source": "OUTIL"}
+  ],
+  "resultats": {
+    "Hemorrhage": {
+      "titre": "Suspected intracranial haemorrhage",
+      "niveau": "danger",
+      "etapes": [
+        {"texte": "No thrombolysis: intracranial haemorrhage is a contraindication.", "source": "AIS2026"},
+        {"texte": "Stop any anticoagulant immediately and reverse it as fast as possible (VKA with INR ≥ 2: 4-factor prothrombin complex concentrate rather than fresh frozen plasma, then IV vitamin K; dabigatran: idarucizumab; anti-Xa: andexanet alfa, or PCC if unavailable).", "source": "ICH2022"},
+        {"texte": "Blood pressure (mild to moderate ICH, SBP between 150 and 220 mmHg): target an SBP of 140 mmHg, kept between 130 and 150 mmHg; going below 130 mmHg is potentially harmful. Start within 2 h, reach the target within 1 h, avoiding abrupt swings.", "source": "ICH2022"},
+        {"texte": "Neurosurgical opinion. Transfer to a neurosurgical centre if there is hydrocephalus; to be discussed for intraventricular or posterior fossa haemorrhage.", "source": "ICH2022"},
+        {"texte": "Consider CT angiography in the first hours (risk of haematoma expansion, search for a vascular cause in younger patients).", "source": "ICH2022"},
+        {"texte": "Monitor glucose: treat hypoglycaemia and marked hyperglycaemia (> 180–200 mg/dL).", "source": "ICH2022"},
+        {"texte": "No preventive antiseizure drug without a seizure; treat clinical seizures.", "source": "ICH2022"},
+        {"texte": "Patient on aspirin without urgent surgery: no platelet transfusion (potentially harmful).", "source": "ICH2022"},
+        {"texte": "Non-ambulatory patient: intermittent pneumatic compression from the day of diagnosis.", "source": "ICH2022"}
+      ]
+    },
+    "Ischemia": {
+      "titre": "Suspected ischemic stroke",
+      "niveau": "warn",
+      "etapes": [
+        {"texte": "Activate the stroke pathway. Routing depends on local organisation; without fast transfer between hospitals, go directly to the nearest thrombectomy-capable centre.", "source": "AIS2026"},
+        {"texte": "Disabling deficit within 4.5 h: IV thrombolysis (alteplase or tenecteplase) for eligible patients, without waiting for advanced imaging, whatever the NIHSS score.", "source": "AIS2026"},
+        {"texte": "Between 4.5 and 9 h, or unknown onset time: thrombolysis only for selected patients, on advanced imaging criteria (diffusion-FLAIR MRI, perfusion).", "source": "AIS2026"},
+        {"texte": "Non-disabling deficit (e.g. isolated sensory symptoms) within 4.5 h: thrombolysis has not shown benefit; dual antiplatelet therapy is preferred.", "source": "AIS2026"},
+        {"texte": "Thrombectomy: standard treatment for large-vessel occlusion (look for it with CT angiography). Basilar artery occlusion: strong recommendation up to 24 h if NIHSS ≥ 10.", "source": "AIS2026"},
+        {"texte": "Blood pressure < 185/110 mmHg before thrombolysis, then < 180/105 mmHg for 24 h. Intensive lowering of SBP below 140 mmHg is not recommended.", "source": "AIS2026"},
+        {"texte": "Glucose: treat glucose < 60 mg/dL; intensive control (80–130 mg/dL) is not recommended.", "source": "AIS2026"},
+        {"texte": "Note: an ischemic lesion already clearly visible on CT may be an older or larger stroke; eligibility for treatment is the neurologist's decision.", "source": "OUTIL"}
+      ]
+    },
+    "Normal": {
+      "titre": "No visible lesion on this slice",
+      "niveau": "info",
+      "etapes": [
+        {"texte": "A normal CT does not rule out a recent ischemic stroke. With clinical signs of stroke, follow the ischemic stroke pathway: within 4.5 h, thrombolysis is decided on clinical grounds without advanced imaging (the CT mainly rules out haemorrhage).", "source": "AIS2026"},
+        {"texte": "Look for differential diagnoses (stroke mimics), starting with hypoglycaemia.", "source": "AIS2026"},
+        {"texte": "Check the other slices of the scan: the tool analyses only one.", "source": "OUTIL"}
+      ]
+    }
+  },
+  "sources": {
+    "AIS2026": {"nom": "AHA/ASA 2026 — Guideline for the Early Management of Patients With Acute Ischemic Stroke (Stroke, 2026, doi:10.1161/STR.0000000000000513)", "url": "https://professional.heart.org/en/science-news/2026-guideline-for-the-early-management-of-patients-with-acute-ischemic-stroke/top-things-to-know"},
+    "ICH2022": {"nom": "AHA/ASA 2022 — Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage (Stroke, 2022, doi:10.1161/STR.0000000000000407)", "url": "https://professional.heart.org/en/science-news/2022-guideline-for-the-management-of-patients-with-spontaneous-intracerebral-hemorrhage/top-things-to-know"},
+    "OUTIL": {"nom": "Limits of the AI tool (analysis of a single 2D slice)", "url": ""}
+  }
+}

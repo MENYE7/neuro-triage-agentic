@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "neuro_triage"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

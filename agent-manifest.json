@@ -1,0 +1,85 @@
+{
+  "brand": "Neuro-triage Agentic",
+  "networks": [
+    {
+      "name": "neuro_triage",
+      "front_man": "triage_coordinator",
+      "hocon": "./neuro_triage.network.json",
+      "description": "Three agents analyse a brain MRI or CT slice in your browser, explain the result, give guideline-based next steps and close the case. Trois agents analysent une coupe IRM ou scanner dans votre navigateur.",
+      "tags": [
+        "agentified-website",
+        "health",
+        "neurology",
+        "bilingual-fr-en"
+      ],
+      "sample_queries": [
+        "Charge l'exemple de scanner avec AVC et analyse-le.",
+        "What does this result mean, and how sure is the model?",
+        "Quelle est la conduite à tenir pour un AVC ischémique ?",
+        "Symptoms started at 08:30 today and the patient arrived at 09:40. Is thrombolysis still possible?",
+        "Note la décision : unité neurovasculaire, puis clôture le cas.",
+        "Can you send this scan to a radiologist by email?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "neuro_triage",
+    "front_man": "triage_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f5fbf"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "neuro_triage",
+        "front_man": "triage_coordinator",
+        "aliases": [
+          "neuro_triage",
+          "triage_coordinator"
+        ],
+        "url": "neuro_triage"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_triage_state",
+      "get_protocol",
+      "load_sample",
+      "run_triage",
+      "fill_case_sheet",
+      "finalize_report"
+    ]
+  }
+}
