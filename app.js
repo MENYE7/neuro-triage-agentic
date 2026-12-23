@@ -991,7 +991,21 @@ const page = {
     return sum || { ok: false, field: "result", reason: L(`Pas de fiche pour « ${key} » dans ce module.`, `No sheet for “${key}” in this module.`), results: keys };
   },
   fillCaseSheet(args) {
+    args = { ...args };
+    // Heures relatives (« il y a deux heures ») : la page calcule l'heure locale elle-même
+    const ago = (min) => { const d = new Date(Date.now() - min * 60000); const p2 = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}`; };
+    for (const [rel, abs] of [["symptomOnsetMinutesAgo", "symptomOnset"], ["arrivalMinutesAgo", "arrival"]]) {
+      if (args[rel] !== undefined) {
+        const n = Number(args[rel]);
+        if (!Number.isFinite(n) || n < 0) return { ok: false, field: rel, reason: L(`${rel} doit être un nombre de minutes positif.`, `${rel} must be a positive number of minutes.`) };
+        args[abs] = ago(n);
+        delete args[rel];
+      }
+    }
     if (caseClosedAt) return { ok: false, reason: L("Le cas est clôturé : la fiche ne peut plus être modifiée.", "The case is closed: the sheet can no longer be changed.") };
+    if (mode === "irm" && (args.symptomOnset || args.arrival)) {
+      return { ok: false, field: "symptomOnset", reason: L("Les heures de début des symptômes et d'arrivée, et la fenêtre de thrombolyse, concernent le module Scanner · AVC. Le module actif est l'IRM (tumeurs) : pour un AVC, analysez un scanner.", "Symptom onset, arrival and the thrombolysis window belong to the CT · Stroke module. The active module is MRI (tumours): for a stroke, analyse a CT scan.") };
+    }
     const map = { caseId: "case-id", symptomOnset: "case-onset", arrival: "case-arrival", scanTime: "case-scan", nextStep: "case-next", decision: "case-decision", notes: "case-notes" };
     if (args.decision !== undefined && args.decision !== "" && ![...$("case-decision").options].some((o) => o.value === args.decision)) {
       return { ok: false, field: "decision", reason: L(`Décision non proposée sur la fiche. Choix possibles : ${caseSheet().decisionChoices.join(" ; ")}`, `This decision is not offered on the sheet. Choices: ${caseSheet().decisionChoices.join("; ")}`) };

@@ -90,7 +90,7 @@ class SiteActions {
   static fillCaseSheetAction() {
     return {
       name: "fill_case_sheet",
-      description: "Fill fields of the case sheet on the page with values the visitor gave. Only the fields you pass change. Call it only when the visitor gives these details. Returns the new state with the timing check (time since symptom onset, thrombolysis window) and the new version. Does not close the case.",
+      description: "Fill fields of the case sheet on the page with values the visitor gave. Only the fields you pass change. For relative times (\"two hours ago\") pass symptomOnsetMinutesAgo or arrivalMinutesAgo instead of computing a date. Call it only when the visitor gives these details. Returns the new state with the timing check (time since symptom onset, thrombolysis window) and the new version. Does not close the case.",
       effect: "write",
       inputSchema: {
         type: "object",
@@ -98,6 +98,8 @@ class SiteActions {
         properties: {
           caseId: { type: "string", maxLength: 60, description: "Case or file number the visitor gave." },
           symptomOnset: { type: "string", maxLength: 16, description: "CT only. Symptom onset or last seen well, local time, YYYY-MM-DDTHH:MM." },
+          symptomOnsetMinutesAgo: { type: "integer", minimum: 0, maximum: 10080, description: "CT only. Use instead of symptomOnset when the visitor gives a relative time: \"two hours ago\" = 120. The page turns it into a local time." },
+          arrivalMinutesAgo: { type: "integer", minimum: 0, maximum: 10080, description: "CT only. Use instead of arrival for a relative time, in minutes before now." },
           arrival: { type: "string", maxLength: 16, description: "CT only. Arrival at the emergency department, YYYY-MM-DDTHH:MM." },
           scanTime: { type: "string", maxLength: 16, description: "Time of the scan analysis, YYYY-MM-DDTHH:MM." },
           nextStep: { type: "string", maxLength: 10, description: "MRI only. Date of the next step (tumour board, consultation, control MRI), YYYY-MM-DD." },
